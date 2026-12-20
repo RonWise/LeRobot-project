@@ -1,0 +1,8 @@
+# Keep imported meshes and robot descriptions byte-identical across platforms.
+*.obj binary
+*.stl binary
+*.STL binary
+*.glb binary
+*.urdf -text -whitespace
+*.srdf -text -whitespace
+*.whl binary

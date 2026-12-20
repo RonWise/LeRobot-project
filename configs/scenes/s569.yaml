@@ -1,0 +1,575 @@
+# S569 in base_link. Default key = train episode 0. Remaining keys = frozen test IDs.
+keys: [lerobot_table_07dec26_image, episode_000009, episode_000010, episode_000011, episode_000036, episode_000037, episode_000038,
+  episode_000063, episode_000148, episode_000149, episode_000150, episode_000154, episode_000155, episode_000156, episode_000174,
+  episode_000175, episode_000176, episode_000180, episode_000181, episode_000182, episode_000200, episode_000201, episode_000202,
+  episode_000206, episode_000207, episode_000208, episode_000217, episode_000236, episode_000255, episode_000261, episode_000278,
+  episode_000282, episode_000298, episode_000308, episode_000317, episode_000323, episode_000338, episode_000343, episode_000361,
+  episode_000369, episode_000382, episode_000383, episode_000403, episode_000409, episode_000418, episode_000426, episode_000448,
+  episode_000466, episode_000469, episode_000490, episode_000498, episode_000506, episode_000516, episode_000527, episode_000540,
+  episode_000544, episode_000559, episode_000560]
+simulation: &sim
+  scene_json_path: assets/scenes/lerobot_table_07dec26_image/simulation_metric_cube40/scene_base_link.json
+  robot_uids: so101_openr2s
+  robot_base_pose: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  robot_init_qpos: [0.035290173886478746, -1.69392834655098, 1.3625075830953535, 0.9896592242077737, 0.004603066159105929, -0.06904599238658886]
+  robot_init_qpos_noise: 0.0
+  robot_base_pose_z_auto: false
+  scene_z_offset: 0
+  sim_ground_offset: 0.8
+  control_mode: pd_joint_pos
+  sim_backend: gpu
+  render_backend: gpu
+  obs_mode: rgb
+  render_mode: rgb_array
+  render_camera_eye: [0.6466842949061028, -0.006231376175115516, 0.558360311757647]
+  render_camera_target: [0.16050659830234842, 0.0786814088780709, 0.05158193908991854]
+  reward_mode: none
+  auto_placement: false
+  placement_mode: fixed
+  settle_steps: 0
+  bg_collision_mode: nonconvex
+  bg_use_decimated_collision_mesh: true
+  bg_collision_mesh: background_registered_collision.glb
+  obj_collision_mode: convex
+  object_spawn_clearance: 0.002
+  manip_object_id: blue_cube
+  target_object_id: red_plate
+  task_description: Pick up the blue cube and place it on the red plate.
+  cameras_config:
+    base_camera: {use_scene_json: true, width: 1280, height: 720}
+  sensor_configs:
+    wrist_camera:
+      width: 640
+      height: 480
+      intrinsic:
+      - [538.7328357615178, 0.0, 330.99703722690947]
+      - [0.0, 540.1727274586513, 236.93954980224316]
+      - [0.0, 0.0, 1.0]
+      fov: null
+      pose: [0.00476460537535271, 0.0719899970826383, 0.005177268075175818, 0.37133625305603174, -0.5955602529158649, 0.6020266790373923, 0.38076403459400787]
+  sim_config:
+    sim_freq: 200
+    control_freq: 20
+    scene_config: {contact_offset: 0.002, rest_offset: 0}
+  lighting_config:
+    ambient_light: [0.5, 0.5, 0.5]
+    directional_lights:
+    - direction: [0, 0, -1]
+      color: [0.5, 0.5, 0.5]
+      shadow: true
+    point_lights: []
+  so101_wrist_profile: lelab
+expert: &expert
+  transport_yaw_candidates_deg: [0, -45, 45, -90, 90, -135, 135, 180]
+  grasp_search: true
+  grasp_tilt_candidates_deg: [0, 15, 30, 45, 60, 75, 90]
+  grasp_tilt_tolerance_deg: 7.5
+  carry_orientation_limit_deg: 10.0
+  approach_orientation_limit_deg: 10.0
+  initial_lift_m: 0.06
+  pregrasp_height_m: 0.06
+  lift_height_m: 0.06
+  retreat_lift_m: 0.06
+  motion_stage_timeout_s: 24.0
+  episode_timeout_s: 120
+  grasp_constraint: Face-aligned grasp search; strict descend/release axis; bounded position-first carry IK; upright attached
+    cube before placement; collision-checked paths
+  ik_seed_qpos: [0.7226813950276444, 0.4265507860700985, -0.18105393408249698, 1.1845223992483003, 0.1028018088746954, 0.378985787749431]
+  seed_source: cube_20261207_115634 frame 200, nominal degree-to-URDF conversion; optimization seed only, never executed directly
+  grasp_yaw_offset_rad: 1.5707963267948966
+  closing_axis_tolerance_deg: 2
+  joint_limits_rad:
+  - [-1.9198499917984009, 1.7873140573501587]
+  - [-1.7453199625015259, 1.7453199625015259]
+  - [-1.6899899244308472, 1.6283297538757324]
+  - [-1.6580499410629272, 1.6580499410629272]
+  - [-2.743839979171753, 2.352156639099121]
+  - [-0.10125745087862015, 1.0172675848007202]
+blue_cube: &blue_cube
+  mesh_path: assets/object_bank/blue_cube_library_current_metric40/visual.glb
+  collision_mesh_path: assets/scenes/so101_tabletop/simulation/cube.glb
+  name: blue_cube
+  scale: 1.3333333333333333
+  body_type: dynamic
+  collision_mode: convex
+  render_material:
+    base_color: [0.025, 0.18, 0.65, 1]
+    roughness: 0.8
+    metallic: 0
+    use_base_color_texture: false
+  task_semantic_name: blue cube
+  spawn_clearance: 0.002
+red_plate: &red_plate
+  mesh_path: assets/object_bank/red_plate_square155_color_corrected/visual.glb
+  collision_mesh_path: assets/object_bank/red_plate_square155/collision.glb
+  name: red_plate
+  body_type: kinematic
+  collision_mode: nonconvex
+  spawn_clearance: 0
+  render_material: {metallic: 0, use_base_color_texture: true}
+  task_semantic_name: red plate
+local:
+  lerobot_table_07dec26_image:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.1799999693293934, 1.811320999909887e-09, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000009:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000010:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000011:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000036:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000037:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000038:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000063:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+  episode_000148:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000149:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000150:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000154:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000155:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000156:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000174:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000175:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000176:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000180:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000181:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000182:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000200:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+  episode_000201:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+  episode_000202:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+  episode_000206:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+  episode_000207:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+  episode_000208:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+  episode_000217:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.21612933189068123, 0.07866467747482968, 0.0], orientation: [0.33742518874770916, 0.0, 0.0, 0.9413523474228833]}
+  episode_000236:
+    expert: *expert
+    release_offset_xy_m: [-0.005000014639773972, 1.0954427432825932e-09]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.1378858085443954, 0.13788578506189883, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.24000001463976833, -5.25811009298835e-08, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+  episode_000255:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.1378858085443954, 0.13788578506189883, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.21612927717449812, -0.07866465553010299, 0.0], orientation: [0.211667332035488, 0.0, 0.0, 0.9773417726409623]}
+  episode_000261:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.15909903166873834, 0.1590990281974225, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+        red_plate: {<<: *red_plate, position: [0.21612927717449812, -0.07866465553010299, 0.0], orientation: [0.211667332035488, 0.0, 0.0, 0.9773417726409623]}
+  episode_000278:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.1378858085443954, 0.13788578506189883, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+  episode_000282:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.15909903166873834, 0.1590990281974225, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+  episode_000298:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+  episode_000308:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000317:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.33742518874770916, 0.0, 0.0, 0.9413523474228833]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000323:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.17619024335072517, -0.14784118488351536, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000338:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.1378858085443954, 0.13788578506189883, 0.0], orientation: [0.211667332035488, 0.0, 0.0, 0.9773417726409623]}
+        red_plate: {<<: *red_plate, position: [0.17619024335072517, -0.14784118488351536, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000343:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.15909903166873834, 0.1590990281974225, 0.0], orientation: [0.33742518874770916, 0.0, 0.0, 0.9413523474228833]}
+        red_plate: {<<: *red_plate, position: [0.17619024335072517, -0.14784118488351536, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000361:
+    expert: *expert
+    release_offset_xy_m: [-0.0046984873691503365, -0.00171010937321907]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.22552625590072362, 0.08208483578249452, 0.0], orientation: [0.33742518874770916, 0.0, 0.0, 0.9413523474228833]}
+  episode_000369:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.23000000158157766, 2.49817559884527e-08, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+  episode_000382:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.15909903166873834, 0.1590990281974225, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.23000000158157766, 2.49817559884527e-08, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+  episode_000383:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.1378858085443954, 0.13788578506189883, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.23000000158157766, 2.49817559884527e-08, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+  episode_000403:
+    expert: *expert
+    release_offset_xy_m: [-0.004698498763389935, 0.001710113607979787]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.15909903166873834, 0.1590990281974225, 0.0], orientation: [0.211667332035488, 0.0, 0.0, 0.9773417726409623]}
+        red_plate: {<<: *red_plate, position: [0.22552626597177478, -0.0820848436526859, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+  episode_000409:
+    expert: *expert
+    release_offset_xy_m: [-0.004698498763389935, 0.001710113607979787]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.1378858085443954, 0.13788578506189883, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+        red_plate: {<<: *red_plate, position: [0.22552626597177478, -0.0820848436526859, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+  episode_000418:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.17619019626120397, 0.14784111826026053, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000426:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.17619019626120397, 0.14784111826026053, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+  episode_000448:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.21612933189068123, 0.07866467747482968, 0.0], orientation: [0.211667332035488, 0.0, 0.0, 0.9773417726409623]}
+  episode_000466:
+    expert: *expert
+    release_offset_xy_m: [-0.005000014639773972, 1.0954427432825932e-09]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.15909903166873834, 0.1590990281974225, 0.0], orientation: [0.45740960692852023, 0.0, 0.0, 0.889256122548221]}
+        red_plate: {<<: *red_plate, position: [0.24000001463976833, -5.25811009298835e-08, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000469:
+    expert: *expert
+    release_offset_xy_m: [-0.005000014639773972, 1.0954427432825932e-09]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.1378858085443954, 0.13788578506189883, 0.0], orientation: [0.33742518874770916, 0.0, 0.0, 0.9413523474228833]}
+        red_plate: {<<: *red_plate, position: [0.24000001463976833, -5.25811009298835e-08, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000490:
+    expert: *expert
+    release_offset_xy_m: [-0.004698498763389935, 0.001710113607979787]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.1378858085443954, 0.13788578506189883, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.22552626597177478, -0.0820848436526859, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000498:
+    expert: *expert
+    release_offset_xy_m: [-0.004698498763389935, 0.001710113607979787]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.15909903166873834, 0.1590990281974225, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.22552626597177478, -0.0820848436526859, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+  episode_000506:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.20784609184345165, -0.1199999544799296, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.17619019626120397, 0.14784111826026053, 0.0], orientation: [0.211667332035488, 0.0, 0.0, 0.9773417726409623]}
+  episode_000516:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+        red_plate: {<<: *red_plate, position: [0.17619019626120397, 0.14784111826026053, 0.0], orientation: [0.211667332035488, 0.0, 0.0, 0.9773417726409623]}
+  episode_000527:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.1378858085443954, 0.13788578506189883, 0.0], orientation: [0.211667332035488, 0.0, 0.0, 0.9773417726409623]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.33742518874770916, 0.0, 0.0, 0.9413523474228833]}
+  episode_000540:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.33742518874770916, 0.0, 0.0, 0.9413523474228833]}
+  episode_000544:
+    expert: *expert
+    release_offset_xy_m: [-0.0038302307717539793, 0.0032139435166254633]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.15909903166873834, 0.1590990281974225, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385071450868493, -0.15426898459477476, 0.0], orientation: [0.33742518874770916, 0.0, 0.0, 0.9413523474228833]}
+  episode_000559:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.1378858085443954, 0.13788578506189883, 0.0], orientation: [0.33742518874770916, 0.0, 0.0, 0.9413523474228833]}
+        red_plate: {<<: *red_plate, position: [0.21612927717449812, -0.07866465553010299, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}
+  episode_000560:
+    expert: *expert
+    release_offset_xy_m: [0.0, 0.0]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.15909903166873834, 0.1590990281974225, 0.0], orientation: [0.5695676199168828, 0.0, 0.0, 0.8219444788683828]}
+        red_plate: {<<: *red_plate, position: [0.21612927717449812, -0.07866465553010299, 0.0], orientation: [0.7628949590437168, 0.0, 0.0, 0.6465224524064772]}

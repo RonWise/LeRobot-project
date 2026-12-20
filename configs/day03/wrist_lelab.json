@@ -1,0 +1,45 @@
+{
+  "kind": "simulation_wrist_pose",
+  "status": "LELAB_OFFLINE_SIMULATION",
+  "parent_frame": "gripper_link",
+  "hardware_deployment_qualified": false,
+  "convention": "SAPIEN local xyz_m qw qx qy qz",
+  "urdf_sha256": "dd7f789c1aa4b9f82174dd49f6c4d62f5338f0956ec8e59c37576ee161903279",
+  "intrinsics_sha256": "37e7c3b2e4b84f1f6ac7a5d6fedb6d08f25ac03828732f3e7471d8036471ea14",
+  "pose": [
+    0.00476460537535271,
+    0.0719899970826383,
+    0.005177268075175818,
+    0.37133625305603174,
+    -0.5955602529158649,
+    0.6020266790373923,
+    0.38076403459400787
+  ],
+  "source": {
+    "date": "2026-12-18",
+    "session": "day02_lelab",
+    "joint_profile": "mplib90",
+    "focus": 68,
+    "fit": [
+      "181028",
+      "181407",
+      "182536",
+      "184645",
+      "185602",
+      "190105",
+      "190820",
+      "191641",
+      "194114",
+      "200609",
+      "205517",
+      "210339"
+    ],
+    "development": [
+      "192119",
+      "204148",
+      "213402"
+    ],
+    "method": "Joint fit of fixed wrist mount and free-jaw silhouette to measured poses, cube edges and plate corners"
+  },
+  "jaw_visual_deg": -4.3302318644061835
+}

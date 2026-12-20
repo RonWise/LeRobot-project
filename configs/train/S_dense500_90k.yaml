@@ -1,0 +1,99 @@
+schema_version: 1
+experiment:
+  name: S_dense500_90k
+  domain: sim
+  initial_weights_role: pretrained_lerobot_smolvla_base
+  initial_weights_sha256: 7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb
+dataset:
+  root: data/sim/lerobot
+  repo_id: local/so101_sim
+  video_backend: torchcodec
+  require_source_contract: true
+  collection_manifest: configs/collections/s569.yaml
+  collection_manifest_sha256: c2832fbf4d7efb72cc722b67ab988c9583fcf6be718d3b1822f6dae1335979bc
+  attempts: 500
+  excluded_cases:
+  - 228
+  - 431
+  validation_cases:
+  - 17
+  - 23
+  - 28
+  - 30
+  - 49
+  - 53
+  - 54
+  - 57
+  - 67
+  - 87
+  - 105
+  - 110
+  - 118
+  - 131
+  - 142
+  - 162
+  - 172
+  - 192
+  - 193
+  - 199
+  - 204
+  - 207
+  - 215
+  - 222
+  - 242
+  - 250
+  - 257
+  - 289
+  - 293
+  - 296
+  - 312
+  - 317
+  - 328
+  - 339
+  - 346
+  - 354
+  - 365
+  - 372
+  - 374
+  - 383
+  - 409
+  - 415
+  - 418
+  - 424
+  - 448
+  - 459
+  - 461
+  - 484
+  - 495
+  - 499
+contract: configs/train/contract.json
+normalization: train
+policy:
+  path: models/base
+  n_action_steps: 20
+  overrides:
+    optimizer_lr: 0.0003
+    scheduler_warmup_steps: 0
+    scheduler_decay_steps: 90000
+    scheduler_decay_lr: 0.0003
+training:
+  steps: 90000
+  batch_size: 16
+  num_workers: 8
+  prefetch_factor: 2
+  persistent_workers: true
+  seed: 20261219
+  save_freq: 1000
+  log_freq: 100
+validation:
+  every_steps: 1000
+  action_every_steps: 5000
+  plot_every_steps: 5000
+  windows_per_episode: 3
+  batch_size: 32
+  seed: 991
+  cache: true
+  cache_workers: 2
+  cache_max_mib: 2048
+output_dir: outputs/training/S_dense500_90k
+mask_action_padding: true

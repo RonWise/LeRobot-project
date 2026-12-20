@@ -1,0 +1,84 @@
+{
+  "fps": 20,
+  "H": 50,
+  "K": 20,
+  "task": "Pick up the blue cube and place it on the red plate.",
+  "robot": {
+    "port": null,
+    "id": "my_awesome_follower_arm",
+    "calibration_dir": "calibration/follower"
+  },
+  "leader": {
+    "port": null,
+    "id": "my_awesome_leader_arm",
+    "calibration_dir": "calibration/leader"
+  },
+  "cameras": {
+    "front": {
+      "index_or_path": null,
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "color_mode": "RGB",
+      "rotation": 0
+    },
+    "wrist": {
+      "index_or_path": null,
+      "width": 640,
+      "height": 480,
+      "fps": 30,
+      "color_mode": "RGB",
+      "rotation": 0
+    }
+  },
+  "absolute_limits_native": [
+    [
+      null,
+      null
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      null,
+      null
+    ],
+    [
+      null,
+      null
+    ]
+  ],
+  "home_native": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "home_motion": {
+    "max_displacement": [15.0, 5.0],
+    "max_speed": [5.0, 3.0],
+    "max_tracking_error": [1.5, 1.0],
+    "settle_tolerance": [0.6, 0.5]
+  },
+  "home_tolerance_rad": 0.04,
+  "max_relative_target": null,
+  "max_camera_age_s": 0.25,
+  "max_camera_skew_s": 0.15,
+  "max_action_age_s": 1.0,
+  "max_policy_delay_s": 2.0,
+  "video_codec": "h264_nvenc",
+  "notes": "Camera FPS and timing limits are proposed configuration, not measured hardware evidence. Fill qualified native limits (degrees, gripper percent). Do not use URDF bounds as physical limits.",
+  "home_gripper_tolerance_percent": 2.0,
+  "policy_limit_mode": "clip"
+}

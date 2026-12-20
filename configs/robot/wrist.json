@@ -1,0 +1,72 @@
+{
+  "kind": "intrinsics",
+  "model": "opencv_pinhole",
+  "optical_axes": "x_right_y_down_z_forward",
+  "size_wh": [
+    640,
+    480
+  ],
+  "K": [
+    [
+      538.7328357615178,
+      0.0,
+      330.99703722690947
+    ],
+    [
+      0.0,
+      540.1727274586513,
+      236.93954980224316
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "distortion": [
+    -0.09486660909014524,
+    0.1720512851783855,
+    0.00019362326051943038,
+    -0.0010181495300899198,
+    -0.17795542093226455
+  ],
+  "hardware_status": "PROVISIONAL",
+  "train_rms_px": 0.14688506793091846,
+  "source": "so101-lab-preparation-v1.1/session/results/wrist_K.json",
+  "source_sha256": "5aa161f2c164b4e305b8eb79d09f1dd4c40a29fe133d4c80df1f687f100277ab",
+  "numerical_checks_passed": true,
+  "max_rmse_px": 2.0,
+  "heldout": [
+    {
+      "id": "0003",
+      "rmse_px": 0.11539348214864731,
+      "pose_fit_corners": 20,
+      "test_corners": 10
+    },
+    {
+      "id": "0007",
+      "rmse_px": 0.13007698953151703,
+      "pose_fit_corners": 8,
+      "test_corners": 5
+    },
+    {
+      "id": "0011",
+      "rmse_px": 0.16136983036994934,
+      "pose_fit_corners": 30,
+      "test_corners": 16
+    },
+    {
+      "id": "0015",
+      "rmse_px": 0.18874512612819672,
+      "pose_fit_corners": 6,
+      "test_corners": 4
+    },
+    {
+      "id": "0019",
+      "rmse_px": 0.16752147674560547,
+      "pose_fit_corners": 24,
+      "test_corners": 12
+    }
+  ],
+  "source_views_sha256": "f1e224f67cf8caf3b81238fbb0094b4a645d8d6533fc755674c747f04b724a26"
+}

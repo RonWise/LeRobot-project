@@ -1,0 +1,365 @@
+{
+  "name": "SO-101 Day 3 MPlib 90%",
+  "schema_version": 1,
+  "scope": "MPlib",
+  "status": "WORKING_REFERENCE_ONE_PHYSICAL_SUCCESS",
+  "session": "outputs/lab/day02_lelab",
+  "robot": {
+    "port": "/dev/serial/by-id/usb-1a86_USB_Single_Serial_5B7B016925-if00",
+    "id": "follower_lelab_verify_20261216_213842",
+    "calibration_dir": "calibration/follower"
+  },
+  "order": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "calibration_transfer": {
+    "source_profile_id": "654e7127affd427e501330e8dd7b957170a95c7eec0a6fad63a9c5656d16010c",
+    "follower_calibration": {
+      "shoulder_pan": {
+        "id": 1,
+        "drive_mode": 0,
+        "homing_offset": -1144,
+        "range_min": 788,
+        "range_max": 3238
+      },
+      "shoulder_lift": {
+        "id": 2,
+        "drive_mode": 0,
+        "homing_offset": 1885,
+        "range_min": 1295,
+        "range_max": 3651
+      },
+      "elbow_flex": {
+        "id": 3,
+        "drive_mode": 0,
+        "homing_offset": -1819,
+        "range_min": 490,
+        "range_max": 2721
+      },
+      "wrist_flex": {
+        "id": 4,
+        "drive_mode": 0,
+        "homing_offset": -1264,
+        "range_min": 170,
+        "range_max": 2504
+      },
+      "wrist_roll": {
+        "id": 5,
+        "drive_mode": 0,
+        "homing_offset": -1846,
+        "range_min": 239,
+        "range_max": 3579
+      },
+      "gripper": {
+        "id": 6,
+        "drive_mode": 0,
+        "homing_offset": 1087,
+        "range_min": 2029,
+        "range_max": 2758
+      }
+    },
+    "shift_ticks": [
+      21,
+      -407,
+      301,
+      652,
+      2,
+      -47
+    ]
+  },
+  "absolute_limits_native": [
+    [
+      -107.6923076923077,
+      107.6923076923077
+    ],
+    [
+      -103.56043956043956,
+      103.56043956043956
+    ],
+    [
+      -98.06593406593407,
+      98.06593406593407
+    ],
+    [
+      -102.5934065934066,
+      102.5934065934066
+    ],
+    [
+      -146.8131868131868,
+      146.8131868131868
+    ],
+    [
+      0,
+      100
+    ]
+  ],
+  "cameras": {
+    "front": {
+      "index_or_path": "/dev/v4l/by-id/usb-Microsoft_Microsoft®_LifeCam_Cinema_TM_-video-index0",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "color_mode": "RGB",
+      "rotation": 0,
+      "fourcc": "MJPG"
+    },
+    "wrist": {
+      "index_or_path": "/dev/v4l/by-id/usb-CN02KX4NLG0004ABK00_USB_Camera_CN02KX4NLG0004ABK00-video-index0",
+      "width": 640,
+      "height": 480,
+      "fps": 30,
+      "color_mode": "RGB",
+      "rotation": 0,
+      "fourcc": "YUYV"
+    }
+  },
+  "scale": 0.9,
+  "uncorrected_fit_deg": [
+    -4.506013389315487,
+    -3.5644283884624364,
+    8.522914548524476,
+    5.00783461779123,
+    0.0,
+    0.0
+  ],
+  "delta_deg": [
+    -4.055412050383938,
+    -3.207985549616193,
+    7.670623093672028,
+    4.507051156012107,
+    0.0,
+    0.0
+  ],
+  "base_xyzyaw": [
+    -7.147991164361142,
+    1.94813700559446,
+    0.0,
+    -2.6634833490349603
+  ],
+  "base_units": [
+    "mm",
+    "mm",
+    "mm",
+    "deg"
+  ],
+  "model_limits_rad": [
+    [
+      -1.9198499917984009,
+      1.7873140573501587
+    ],
+    [
+      -1.7453199625015259,
+      1.7453199625015259
+    ],
+    [
+      -1.6899899244308472,
+      1.6283297538757324
+    ],
+    [
+      -1.6580499410629272,
+      1.6580499410629272
+    ],
+    [
+      -2.743839979171753,
+      2.352156639099121
+    ],
+    [
+      -0.10125745087862015,
+      1.0172675848007202
+    ]
+  ],
+  "home_s_rad": [
+    0.035290173886478746,
+    -1.69392834655098,
+    1.3625075830953535,
+    0.9896592242077737,
+    0.004603066159105929,
+    -0.06904599238658886
+  ],
+  "home_target_native": [
+    7.30815930313119,
+    -95.42937708774643,
+    82.83487141182246,
+    57.383058734097794,
+    12.307692307692308,
+    2.880658436213992
+  ],
+  "control_hz": 20,
+  "simulation_hz": 200,
+  "files_sha256": {
+    "configs/robot/profile.json": "dc6088826ca5dbb6e8287d3ede7ebabd8dd35fe6185562547e0710e1e278618a",
+    "configs/robot/models.json": "56333219d8e03ba2fcd880a5582b0871c7174cad2f6283b14ba5cfa7f18875ba",
+    "configs/robot/optics.json": "d776fc03a4cb931e706665abb522b87f3e2ca9b24737978084017b20c5e8a9d7",
+    "configs/robot/lifecam.json": "0cc89a5ca0c3c62941813f91d2a33e98c3ff4490a237a39f27e4de2dfdabd740",
+    "configs/robot/wrist.json": "37e7c3b2e4b84f1f6ac7a5d6fedb6d08f25ac03828732f3e7471d8036471ea14",
+    "assets/robots/so101/so101.urdf": "dd7f789c1aa4b9f82174dd49f6c4d62f5338f0956ec8e59c37576ee161903279",
+    "tools/so101_lab/reference/SO101-crosses.json": "a303df55a4fb770ebf9c276f023b61119520eba4108175acfd80a8d6041befd8"
+  },
+  "reference": {
+    "folder": "outputs/visit_20261216_192446/mplib_live_A2_20261216_224420/kinematic_review/full_90_01",
+    "replay": "outputs/lab/day02_lelab/replays/20261217_010105_399221_native_d2_complete_mplib90",
+    "initial_capture": "outputs/lab/day02_lelab/checks/read90_20261217_005916_811002",
+    "final_capture": "outputs/lab/day02_lelab/checks/after_complete90_20261217_010144_159772",
+    "trajectory_sha256": "9439db13d5eb83621cc5a21384de033bd19988d05e050ee362bea139592b5e4b",
+    "track_digest": "6b2ce6c29e05e36b5d4da783d08a901df61a144ad7e5afb9a716309fcb7bf9c2",
+    "frames": 632,
+    "track_name": "d2_complete_mplib90",
+    "start_native": [
+      7.56043956043956,
+      -93.89010989010988,
+      82.41758241758242,
+      58.637362637362635,
+      11.516483516483516,
+      1.7832647462277091
+    ],
+    "final_native": [
+      8.087912087912088,
+      -93.45054945054945,
+      82.41758241758242,
+      59.604395604395606,
+      11.252747252747254,
+      1.7832647462277091
+    ],
+    "layout": {
+      "blue_cube": {
+        "xy": [
+          0.18302070245266538,
+          0.08874719209629127
+        ],
+        "yaw": 0.11082840750163991,
+        "iou": 0.9487113027555785,
+        "rmse_px": 2.1069226665019576,
+        "pixels": [
+          [
+            687,
+            405
+          ],
+          [
+            686,
+            448
+          ],
+          [
+            622,
+            458
+          ],
+          [
+            612,
+            409
+          ],
+          [
+            610,
+            366
+          ],
+          [
+            674,
+            357
+          ]
+        ]
+      },
+      "red_plate": {
+        "xy": [
+          0.21193839737849482,
+          -0.051276366185466146
+        ],
+        "yaw": 0.0767944870877505,
+        "iou": 0.9539084068736596,
+        "rmse_px": 3.843647135606937,
+        "pixels": [
+          [
+            560,
+            571
+          ],
+          [
+            276,
+            608
+          ],
+          [
+            303,
+            399
+          ],
+          [
+            540,
+            372
+          ]
+        ]
+      }
+    },
+    "original_pairs": [
+      {
+        "xy_mm": [
+          104.64,
+          -210.0
+        ],
+        "pixel": [
+          199.39780209682652,
+          382.26556761184594
+        ]
+      },
+      {
+        "xy_mm": [
+          104.64,
+          210.0
+        ],
+        "pixel": [
+          817.8041517158925,
+          328.64672283231874
+        ]
+      },
+      {
+        "xy_mm": [
+          304.64,
+          -210.0
+        ],
+        "pixel": [
+          119.58774083116059,
+          663.8510805015184
+        ]
+      },
+      {
+        "xy_mm": [
+          304.64,
+          210.0
+        ],
+        "pixel": [
+          907.9590530601135,
+          578.9334519724878
+        ]
+      },
+      {
+        "xy_mm": [
+          204.64,
+          -210.0
+        ],
+        "pixel": [
+          159.22655127758193,
+          506.3205849620711
+        ]
+      },
+      {
+        "xy_mm": [
+          204.64,
+          210.0
+        ],
+        "pixel": [
+          856.5924177701224,
+          438.70139961477355
+        ]
+      }
+    ],
+    "camera_sha256": "7dc8355556beacd28ca23f4a13833e38401c508f56442402b72806204ad560a7",
+    "session_sha256": "1ef3cc87925a6daa6b014c066e630ed879e933fff96e875675816df78ee10dd1",
+    "table_bounds_mm": [
+      -20.0,
+      -275.0,
+      514.64,
+      275.0
+    ],
+    "table_thickness_mm": 25,
+    "table_measured": false
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "frame": "base_link",
+  "units": "mm",
+  "reference": "midpoint of two front contacts on base_so101_v2",
+  "points": [
+    {
+      "id": 1,
+      "offset_from_ruler_mm": 40,
+      "xy_mm": [
+        104.64,
+        -210
+      ],
+      "split": "fit"
+    },
+    {
+      "id": 2,
+      "offset_from_ruler_mm": 40,
+      "xy_mm": [
+        104.64,
+        210
+      ],
+      "split": "fit"
+    },
+    {
+      "id": 3,
+      "offset_from_ruler_mm": 240,
+      "xy_mm": [
+        304.64,
+        -210
+      ],
+      "split": "fit"
+    },
+    {
+      "id": 4,
+      "offset_from_ruler_mm": 240,
+      "xy_mm": [
+        304.64,
+        210
+      ],
+      "split": "fit"
+    },
+    {
+      "id": 5,
+      "offset_from_ruler_mm": 140,
+      "xy_mm": [
+        204.64,
+        -210
+      ],
+      "split": "check"
+    },
+    {
+      "id": 6,
+      "offset_from_ruler_mm": 140,
+      "xy_mm": [
+        204.64,
+        210
+      ],
+      "split": "check"
+    }
+  ]
+}

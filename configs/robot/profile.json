@@ -1,0 +1,425 @@
+{
+  "schema": "so101_embodiment_v1",
+  "joint_names": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "fps": 20,
+  "policy_units": [
+    "deg",
+    "deg",
+    "deg",
+    "deg",
+    "deg",
+    "percent"
+  ],
+  "simulator_units": [
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "rad",
+    "rad"
+  ],
+  "mapping_kind": "nominal_encoder_zero_2048",
+  "status": "PROVISIONAL",
+  "mechanical_qualification": "NOT_QUALIFIED; encoder zero and URDF zero correspondence assumed",
+  "homing_offset": "Already applied in hardware, never added here",
+  "scale_rad_per_unit": [
+    0.017453292519943295,
+    0.017453292519943295,
+    0.017453292519943295,
+    0.017453292519943295,
+    0.017453292519943295,
+    0.022432275748709537
+  ],
+  "offset_rad": [
+    0.15957296018233869,
+    0.026851219261451224,
+    -0.22555024179619027,
+    -0.1526683609436798,
+    -0.0007671776931843207,
+    -0.09819874472759305
+  ],
+  "follower_calibration": {
+    "shoulder_pan": {
+      "id": 1,
+      "drive_mode": 0,
+      "homing_offset": -1165,
+      "range_min": 791,
+      "range_max": 3513
+    },
+    "shoulder_lift": {
+      "id": 2,
+      "drive_mode": 0,
+      "homing_offset": -1804,
+      "range_min": 882,
+      "range_max": 3249
+    },
+    "elbow_flex": {
+      "id": 3,
+      "drive_mode": 0,
+      "homing_offset": 1976,
+      "range_min": 800,
+      "range_max": 3002
+    },
+    "wrist_flex": {
+      "id": 4,
+      "drive_mode": 0,
+      "homing_offset": -1916,
+      "range_min": 814,
+      "range_max": 3083
+    },
+    "wrist_roll": {
+      "id": 5,
+      "drive_mode": 0,
+      "homing_offset": -1848,
+      "range_min": 0,
+      "range_max": 4095
+    },
+    "gripper": {
+      "id": 6,
+      "drive_mode": 0,
+      "homing_offset": 1134,
+      "range_min": 1984,
+      "range_max": 3446
+    }
+  },
+  "evidence": {
+    "source_sha256": {
+      "assets/robots/so101/so101.urdf": "dd7f789c1aa4b9f82174dd49f6c4d62f5338f0956ec8e59c37576ee161903279",
+      "config/config_lerobot.yaml": "d5720b143addef2786c3a7ca0810679fe53455aaf8a16ed4c97032204fd6d712",
+      "assets/scenes/lerobot_table_07dec26_image/simulation_metric_cube40/scene.json": "89766ee88cae30062ef68a69e32cf2d5272a1ff95159399aeee00f6b71e2503e",
+      "/mnt/DATA/projects/mipt/lerobot/package/so101-lab-preparation-v1.1/session/calibration/follower/my_awesome_follower_arm.json": "6765d5f069a9f4d0ea2a035d555170e5afc5b0b20fe669c1870f94b58e90c12c",
+      "third_party/lerobot_v044/src/lerobot/motors/motors_bus.py": "a6c1f5a560840fce7e23bed02fad016ab0e41fccdd96dd116332258a20a94e7a",
+      "third_party/lerobot_v044/src/lerobot/motors/feetech/feetech.py": "1dd81201ebd03ad39a6d46a034d99f21583dcefa81e9f099d3dc0a184dce56a8",
+      "assets/cameras/recorded_wrist_640x480/extrinsics_video_fit.json": "f46c4bf9918c965e98d2bf220eb1fe80bf31e49bc0c11494b11b11eb407de831",
+      "assets/cameras/recorded_wrist_640x480/intrinsics.json": "5aa161f2c164b4e305b8eb79d09f1dd4c40a29fe133d4c80df1f687f100277ab",
+      "assets/cameras/recorded_wrist_640x480/recording_qualification.json": "48b7b14b6d10ef9ee6b6388262ed95fa1c8f52b5e117e9643f1d7faa6e53a253"
+    },
+    "scene_key": "lerobot_table_07dec26_image",
+    "scene_snapshot": {
+      "qualification": {
+        "status": "PROVISIONAL_METRIC_SCENE_WITH_LOCAL_EXPERT_SMOKE",
+        "source_frame": "assets/scenes/lerobot_table_07dec26_image/reference/source_undistorted.jpg",
+        "base_anchor_pixel": [
+          520.9570079690425,
+          284.6333421202094
+        ],
+        "cube_top_center_pixel": [
+          236,
+          519
+        ],
+        "plate_corners_pixels": [
+          [
+            600,
+            465
+          ],
+          [
+            806,
+            423
+          ],
+          [
+            901,
+            604
+          ],
+          [
+            661,
+            661
+          ]
+        ],
+        "initial_qpos_status": "First measured state of cube_20261207_115634 frame 0, converted with follower calibration; hardware-to-URDF zero remains PROVISIONAL",
+        "initial_qpos_evidence": "outputs/lerobot_table_07dec26_image/joint_replay_audit/runtime.json",
+        "base_orientation_status": "User-requested additional +5 deg yaw after table-edge alignment; current yaw -80.55983984469495 deg; PROVISIONAL",
+        "base_translation_status": "User-requested cumulative 10mm left along the tabletop edge and 20mm back toward that edge, with yaw -80.55983984469495 deg retained; PROVISIONAL",
+        "base_alignment_evidence": "outputs/lerobot_table_07dec26_image/base_shift_back_2cm/adoption.json",
+        "planner_qualification": "HISTORICAL LOCAL SMOKE: 6/8 successes before recorded-state initialization and table-axis base alignment; current pose not requalified",
+        "registration_method": "40mm cube metric scene scale plus separate CAD/video wrist mount fit; no fitted joint offsets",
+        "registration_limitations": "Single-frame scene scale, nominal hardware-to-URDF joint mapping and robot base remain provisional. Wrist silhouette fit is not a full hand-eye calibration; target reprojection and unseen 2.5D background still disagree.",
+        "geometry_dimensions_m": {
+          "cube": [
+            0.04,
+            0.04,
+            0.04
+          ],
+          "plate": [
+            0.155,
+            0.155,
+            0.0005
+          ]
+        },
+        "wrist_camera_status": "PROVISIONAL_CONTOUR_FIT_ONLY: recording focus may differ from calibration; full camera/body registration NOT QUALIFIED",
+        "metric_scale_status": "PROVISIONAL: 40mm cube seven-point PnP, original plane normal retained; not multi-frame calibration",
+        "metric_scale_from_imported": 0.8840550656040438,
+        "metric_reference": "outputs/lerobot_table_07dec26_image/recording_audit/metric_cube_check.json",
+        "plate_size_status": "User accepted image estimate 2026-12-08; 155mm square, thickness remains provisional 0.5mm",
+        "wrist_intrinsics": "assets/cameras/recorded_wrist_640x480/intrinsics.json",
+        "latest_evidence": "outputs/lerobot_table_07dec26_image/qualification_summary.json",
+        "wrist_extrinsics": "assets/cameras/recorded_wrist_640x480/extrinsics_video_fit.json",
+        "real_sim_registration": "outputs/lerobot_table_07dec26_image/body_registration/qualification.json",
+        "real_physics_replay_status": "REAL_RECORDING_GRASP_NOT_REPRODUCED",
+        "real_physics_replay": "outputs/lerobot_table_07dec26_image/real_physics_replay/qualification.json",
+        "contact_registration": "outputs/lerobot_table_07dec26_image/contact_registration/qualification.json",
+        "wrist_recording_intrinsics_status": "UNVERIFIED_FOR_RECORDING: user confirmed focus may have changed"
+      },
+      "simulation": {
+        "scene_json_path": "assets/scenes/lerobot_table_07dec26_image/simulation_metric_cube40/scene.json",
+        "robot_uids": "so101_openr2s",
+        "robot_base_pose": [
+          -0.23495433542862998,
+          -0.22136339140652245,
+          0.2796530246849789,
+          0.7628949590437168,
+          0,
+          0,
+          -0.6465224524064773
+        ],
+        "robot_init_qpos": [
+          0.035290172971931676,
+          -1.6939283480142553,
+          1.362507629920164,
+          0.9896591686033114,
+          0.004603066359163097,
+          -0.06904599169884941
+        ],
+        "robot_init_qpos_noise": 0,
+        "robot_base_pose_z_auto": false,
+        "scene_z_offset": 0,
+        "sim_ground_offset": 0.8,
+        "control_mode": "pd_joint_pos",
+        "sim_backend": "gpu",
+        "render_backend": "gpu",
+        "obs_mode": "rgb",
+        "render_mode": "rgb_array",
+        "render_camera_eye": [
+          -0.13503382217310334,
+          -0.8603119796027804,
+          0.8380133364426259
+        ],
+        "render_camera_target": [
+          -0.13101259338870558,
+          -0.36679119639351737,
+          0.3312349637748974
+        ],
+        "reward_mode": "none",
+        "auto_placement": false,
+        "placement_mode": "fixed",
+        "settle_steps": 0,
+        "bg_collision_mode": "nonconvex",
+        "bg_use_decimated_collision_mesh": true,
+        "bg_collision_mesh": "background_registered_collision.glb",
+        "obj_collision_mode": "convex",
+        "object_spawn_clearance": 0.002,
+        "manip_object_id": "blue_cube",
+        "target_object_id": "red_plate",
+        "task_description": "Pick up the blue cube and place it on the red plate.",
+        "cameras_config": {
+          "base_camera": {
+            "use_scene_json": true,
+            "width": 1280,
+            "height": 720
+          }
+        },
+        "sensor_configs": {
+          "wrist_camera": {
+            "width": 640,
+            "height": 480,
+            "intrinsic": [
+              [
+                538.7328357615178,
+                0.0,
+                330.99703722690947
+              ],
+              [
+                0.0,
+                540.1727274586513,
+                236.93954980224316
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ],
+            "fov": null,
+            "pose": [
+              0.006064711348559486,
+              0.07276403659280116,
+              0.006586245376054515,
+              0.406094532544913,
+              -0.5942561584819374,
+              0.5944111574004101,
+              0.3586394076245999
+            ]
+          }
+        },
+        "sim_config": {
+          "sim_freq": 100,
+          "control_freq": 20,
+          "scene_config": {
+            "contact_offset": 0.002,
+            "rest_offset": 0
+          }
+        },
+        "object_placements": {
+          "blue_cube": {
+            "mesh_path": "assets/object_bank/blue_cube_library_current_metric40/visual.glb",
+            "collision_mesh_path": "assets/scenes/so101_tabletop/simulation/cube.glb",
+            "name": "blue_cube",
+            "position": [
+              -0.396,
+              -0.506
+            ],
+            "orientation": [
+              0.908062037212626,
+              0,
+              0,
+              0.4188356916181517
+            ],
+            "scale": 1.3333333333333333,
+            "body_type": "dynamic",
+            "collision_mode": "convex",
+            "render_material": {
+              "base_color": [
+                0.025,
+                0.18,
+                0.65,
+                1
+              ],
+              "roughness": 0.8,
+              "metallic": 0,
+              "use_base_color_texture": false
+            }
+          },
+          "red_plate": {
+            "mesh_path": "assets/object_bank/red_plate_square155_color_corrected/visual.glb",
+            "collision_mesh_path": "assets/object_bank/red_plate_square155/collision.glb",
+            "name": "red_plate",
+            "position": [
+              -0.0610783192941948,
+              -0.48807532621724453
+            ],
+            "orientation": [
+              0.9932179083678407,
+              0,
+              0,
+              0.11626773627026327
+            ],
+            "body_type": "kinematic",
+            "collision_mode": "nonconvex",
+            "spawn_clearance": 0,
+            "render_material": {
+              "metallic": 0,
+              "use_base_color_texture": true
+            }
+          }
+        },
+        "lighting_config": {
+          "ambient_light": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "directional_lights": [
+            {
+              "direction": [
+                0,
+                0,
+                -1
+              ],
+              "color": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "shadow": true
+            }
+          ],
+          "point_lights": []
+        }
+      },
+      "expert": {
+        "transport_yaw_candidates_deg": [
+          0,
+          -45,
+          45,
+          -90,
+          90,
+          -135,
+          135,
+          180
+        ],
+        "grasp_search": true,
+        "grasp_tilt_candidates_deg": [
+          0,
+          15,
+          30,
+          45,
+          60,
+          75,
+          90
+        ],
+        "grasp_tilt_tolerance_deg": 7.5,
+        "carry_orientation_limit_deg": 10.0,
+        "approach_orientation_limit_deg": 10.0,
+        "initial_lift_m": 0.06,
+        "pregrasp_height_m": 0.06,
+        "lift_height_m": 0.06,
+        "retreat_lift_m": 0.06,
+        "motion_stage_timeout_s": 24.0,
+        "episode_timeout_s": 120,
+        "grasp_constraint": "Face-aligned grasp search; strict descend/release axis; bounded position-first carry IK; upright attached cube before placement; collision-checked paths",
+        "ik_seed_qpos": [
+          0.7226813950276444,
+          0.4265507860700985,
+          -0.18105393408249698,
+          1.1845223992483003,
+          0.1028018088746954,
+          0.378985787749431
+        ],
+        "seed_source": "cube_20261207_115634 frame 200, nominal degree-to-URDF conversion; optimization seed only, never executed directly",
+        "status": "6cm workspace 46/54 before tilt search; tilt search 8/8 plus oblique 1/1; full 225-case tilt collection pending",
+        "height_qualification_report": "reports/25_so101_workspace_6cm_qualification.md",
+        "tilt_qualification_report": "reports/26_so101_grasp_tilt_search.md",
+        "grasp_yaw_offset_rad": 1.5707963267948966,
+        "closing_axis_tolerance_deg": 2
+      }
+    },
+    "urdf_limits_rad": [
+      [
+        -1.91986,
+        1.91986
+      ],
+      [
+        -1.74533,
+        1.74533
+      ],
+      [
+        -1.69,
+        1.69
+      ],
+      [
+        -1.65806,
+        1.65806
+      ],
+      [
+        -2.74385,
+        2.84121
+      ],
+      [
+        -0.174533,
+        2.0944
+      ]
+    ],
+    "profile_purpose": "Offline numeric/software qualification only; existing scene preserved",
+    "missing_prior_fit": "outputs/lerobot_table_07dec26_image deleted; fitted joint offsets not adopted",
+    "focus_status": "Wrist focus may have changed; physical intrinsics/extrinsics remain PROVISIONAL"
+  },
+  "driver_semantics": "LeRobot v0.4.4 Feetech: gripper clamp [0,100], int truncation; no degree range clamp",
+  "hardware_deployment_qualified": false,
+  "profile_id": "654e7127affd427e501330e8dd7b957170a95c7eec0a6fad63a9c5656d16010c"
+}

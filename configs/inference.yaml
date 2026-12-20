@@ -1,0 +1,13 @@
+model: S_dense500_90k
+models:
+  S_dense500_90k: models/S_dense500_90k/pretrained_model
+  R_planner_30k: models/R_planner_30k/pretrained_model
+  SR_dense500_90k_planner: models/SR_dense500_90k_planner/pretrained_model
+config_path: configs/scenes/s569_demo.yaml
+key: lerobot_table_07dec26_image
+action_steps: 20
+action_chunk_mode: fixed
+seed: 9000
+policy_seed: 930000
+max_steps: 1000
+sr_batch_size: 4

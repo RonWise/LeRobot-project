@@ -1,0 +1,69 @@
+name: lerobot-project
+x-runtime: &runtime
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  working_dir: /app
+  volumes:
+    - ../:/app
+  gpus:
+    - driver: nvidia
+      device_ids: ["${GPU_ID:-0}"]
+      capabilities: [gpu]
+  shm_size: 8gb
+  entrypoint: [tail]
+  command: [-f, /dev/null]
+  environment: &env
+    PYTHONPATH: /app
+    PYTHONDONTWRITEBYTECODE: "1"
+    HOME: /tmp
+    HF_HOME: /tmp/hf
+    HF_HUB_OFFLINE: "1"
+    HF_DATASETS_OFFLINE: "1"
+    TRANSFORMERS_OFFLINE: "1"
+    TOKENIZERS_PARALLELISM: "false"
+    WANDB_MODE: disabled
+    PYNPUT_BACKEND: dummy
+    OMP_NUM_THREADS: "2"
+    MKL_NUM_THREADS: "2"
+    CUDA_VISIBLE_DEVICES: "0"
+    NVIDIA_DRIVER_CAPABILITIES: all
+    SO101_NVENC_SESSIONS: "${SO101_NVENC_SESSIONS:-8}"
+    SO101_VIDEO_ENCODER: "${SO101_VIDEO_ENCODER:-nvenc}"
+
+services:
+  simulation:
+    <<: *runtime
+    container_name: lerobot-project-simulation
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: lerobot-project:simulation
+    volumes:
+      - ../:/app
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${XAUTHORITY:-/dev/null}:/tmp/xauth:ro
+    environment:
+      <<: *env
+      DISPLAY: ${DISPLAY:-:0}
+      QT_X11_NO_MITSHM: "1"
+      XAUTHORITY: /tmp/xauth
+  learning:
+    <<: *runtime
+    container_name: lerobot-project-learning
+    build:
+      context: ..
+      dockerfile: docker/Learning.Dockerfile
+    image: lerobot-project:learning
+  data:
+    <<: *runtime
+    container_name: lerobot-project-data
+    image: lerobot-project:learning
+    pull_policy: never
+    depends_on: [learning]
+    entrypoint: [/opt/lerobot-v044/bin/python, -u, -m, openreal2sim.learning.so101.dataset_io.worker]
+    command: [--queue, /app/outputs/lerobot_io_queue/v3.0, --format, v3.0]
+    healthcheck:
+      test: ["CMD", "/opt/lerobot-v044/bin/python", "-c", "from openreal2sim.learning.so101.dataset_io.client import DatasetClient; DatasetClient(version='v3.0').check()"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5

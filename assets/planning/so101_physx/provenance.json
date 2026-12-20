@@ -1,0 +1,168 @@
+{
+  "source_urdf_sha256": "dd7f789c1aa4b9f82174dd49f6c4d62f5338f0956ec8e59c37576ee161903279",
+  "construction": "Cooked PhysX convex vertices transformed into link frames; joint frames and limits unchanged.",
+  "shapes": [
+    {
+      "link": "base_link",
+      "shape": 0,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 33,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "base_link",
+      "shape": 1,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 34,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "base_link",
+      "shape": 2,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 35,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "base_link",
+      "shape": 3,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 31,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "shoulder_link",
+      "shape": 0,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 35,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "shoulder_link",
+      "shape": 1,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 34,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "shoulder_link",
+      "shape": 2,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 34,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "upper_arm_link",
+      "shape": 0,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 35,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "upper_arm_link",
+      "shape": 1,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 34,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "lower_arm_link",
+      "shape": 0,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 34,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "lower_arm_link",
+      "shape": 1,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 33,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "lower_arm_link",
+      "shape": 2,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 35,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "wrist_link",
+      "shape": 0,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 36,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "wrist_link",
+      "shape": 1,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 34,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "gripper_link",
+      "shape": 0,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 35,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "gripper_link",
+      "shape": 1,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 8,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "gripper_link",
+      "shape": 2,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 22,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    },
+    {
+      "link": "moving_jaw_so101_v1_link",
+      "shape": 0,
+      "physx_type": "PhysxCollisionShapeConvexMesh",
+      "vertices": 37,
+      "export_vertex_max_error_m": 0.0,
+      "contact_offset": 0.0020000000949949026,
+      "rest_offset": 0.0
+    }
+  ]
+}

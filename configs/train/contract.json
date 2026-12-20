@@ -1,0 +1,45 @@
+{
+  "fps": 20,
+  "action": {
+    "names": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll",
+      "gripper"
+    ],
+    "units": [
+      "rad",
+      "rad",
+      "rad",
+      "rad",
+      "rad",
+      "rad"
+    ],
+    "representation": "absolute_joint_position_target"
+  },
+  "state": {
+    "names": [
+      "shoulder_pan",
+      "shoulder_lift",
+      "elbow_flex",
+      "wrist_flex",
+      "wrist_roll",
+      "gripper"
+    ],
+    "units": [
+      "rad",
+      "rad",
+      "rad",
+      "rad",
+      "rad",
+      "rad"
+    ],
+    "representation": "measured_joint_position"
+  },
+  "coordinate_mapping": {
+    "status": "SIM_ONLY_PROVISIONAL",
+    "note": "URDF radians. Physical robot calibration not asserted."
+  }
+}

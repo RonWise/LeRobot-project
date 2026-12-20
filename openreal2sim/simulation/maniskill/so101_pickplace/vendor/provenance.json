@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/tactino/so101-grasp-cube",
+  "commit": "68b2063a0de3d3d8a9124de257f14133508f0605",
+  "license": "MIT",
+  "changes": "Only two import paths changed to local relative imports.",
+  "files": [
+    {
+      "source_path": "grasp_cube/motionplanning/base_motionplanner/motionplanner.py",
+      "source_sha256": "dbce876cf71e29c73c7d6aa7e3914a8848a1c07431db7d271de811ac786524c7",
+      "local_file": "base.py",
+      "local_sha256": "dbce876cf71e29c73c7d6aa7e3914a8848a1c07431db7d271de811ac786524c7"
+    },
+    {
+      "source_path": "grasp_cube/motionplanning/two_finger_gripper/motionplanner.py",
+      "source_sha256": "28b235aebbee1f471927a35bd79ab7def81e37da47af3145e821e498f83118ad",
+      "local_file": "two_finger.py",
+      "local_sha256": "9eaebe276aeaa5a1f4935c020dab169155fb1d1f25a4fe67bc7beb9eed1a1687"
+    },
+    {
+      "source_path": "grasp_cube/motionplanning/so101/motionplanner.py",
+      "source_sha256": "fdf26239258e23284bafbf11b6f213773b4d264ed8bd9665b92fa5e2804607de",
+      "local_file": "so101.py",
+      "local_sha256": "f2437a0a02aaad2e5c04c0da43b2dc8b2ec17f6cfd0c699db17d2701bff238f2"
+    }
+  ]
+}

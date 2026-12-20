@@ -1,0 +1,40 @@
+schema_version: 1
+experiment:
+  name: R_planner_30k
+  domain: real
+  initial_weights_role: pretrained_lerobot_smolvla_base
+  initial_weights_sha256: 7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb
+dataset:
+  root: data/planner/real
+  repo_id: local/day03_planner
+  video_backend: torchcodec
+  require_source_contract: true
+  kind: planner
+  profile: configs/day03/mplib90.json
+split_manifest: configs/train/planner_split.json
+contract: configs/train/contract.json
+normalization: train
+policy:
+  path: models/base
+  n_action_steps: 20
+  overrides:
+    optimizer_lr: 0.0003
+    scheduler_warmup_steps: 0
+    scheduler_decay_steps: 30000
+    scheduler_decay_lr: 0.0003
+training:
+  steps: 30000
+  batch_size: 16
+  num_workers: 8
+  prefetch_factor: 2
+  persistent_workers: true
+  seed: 20261220
+  save_freq: 1000
+  log_freq: 100
+replay_sampling:
+  manifest: configs/train/planner_pools.json
+  sha256: 6f90bf97700b6a699c8e135fcbed96e1060db00d511937184525fc1931c83147
+  old_per_batch: 0
+  new_per_batch: 16
+output_dir: outputs/training/R_planner_30k
+mask_action_padding: true

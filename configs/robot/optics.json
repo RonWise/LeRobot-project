@@ -1,0 +1,42 @@
+{
+  "front": {
+    "file": "lifecam.json",
+    "capture": {
+      "index_or_path": "/dev/v4l/by-id/usb-Microsoft_Microsoft®_LifeCam_Cinema_TM_-video-index0",
+      "width": 1280,
+      "height": 720,
+      "fps": 30,
+      "color_mode": "RGB",
+      "rotation": 0,
+      "fourcc": "MJPG"
+    },
+    "focus": {
+      "mode": "manual",
+      "evidence": {
+        "focus_automatic_continuous": 0,
+        "focus_absolute": 0,
+        "zoom_absolute": 0
+      }
+    }
+  },
+  "wrist": {
+    "file": "wrist.json",
+    "capture": {
+      "index_or_path": "/dev/v4l/by-id/usb-CN02KX4NLG0004ABK00_USB_Camera_CN02KX4NLG0004ABK00-video-index0",
+      "width": 640,
+      "height": 480,
+      "fps": 30,
+      "color_mode": "RGB",
+      "rotation": 0,
+      "fourcc": "YUYV"
+    },
+    "focus": {
+      "mode": "manual",
+      "evidence": {
+        "focus_automatic_continuous": 0,
+        "focus_absolute": 68,
+        "zoom_absolute": 0
+      }
+    }
+  }
+}

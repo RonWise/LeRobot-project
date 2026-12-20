@@ -1,0 +1,36 @@
+metadata:
+  coordinate_frame: base_link
+  required_source_config_sha256: a74acaa489959b79bf47d03c39ac3f9d4d9e0e51fcaf1463c01d49c76966193c
+  required_robot_base_pose:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0
+  - 0.0
+  - 0.0
+  - 0.0
+episodes:
+- object_id: blue_cube
+  placement_seed: 20261219
+  layout_id: lelab_demo
+  placement:
+    position:
+    - 0.17298911221960164
+    - -0.11677333548451832
+    - 0.0
+    orientation:
+    - 0.9843497687844239
+    - 0.0
+    - 0.0
+    - -0.17622580030759166
+  object_placements_override:
+    red_plate:
+      position:
+      - 0.2570569509817211
+      - 0.011023912531846095
+      - 0.0
+      orientation:
+      - 0.999194395114446
+      - 0.0
+      - 0.0
+      - 0.04013179253255973

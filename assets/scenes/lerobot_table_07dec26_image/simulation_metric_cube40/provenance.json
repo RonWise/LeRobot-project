@@ -1,0 +1,39 @@
+{
+  "status": "PROVISIONAL",
+  "source": "assets/scenes/lerobot_table_07dec26_image/simulation",
+  "scale": 0.8840550656040438,
+  "world_similarity": [
+    [
+      0.8840550656040438,
+      0.0,
+      0.0,
+      -0.02492598551622034
+    ],
+    [
+      0.0,
+      0.8840550656040438,
+      0.0,
+      -0.0520675930384778
+    ],
+    [
+      0.0,
+      0.0,
+      0.8840550656040438,
+      0.0324243516007306
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "scale_evidence": "outputs/lerobot_table_07dec26_image/recording_audit/metric_cube_check.json",
+  "retained_normal": true,
+  "rotation_unchanged": true,
+  "source_files_sha256": {
+    "scene.json": "e5ec1253e83a649d3bfc000dcb26c06c41e740aa0ad0af8c22177b44fc5728b6",
+    "background_registered.glb": "da1ca7a64dc00f791a76e8c9124e7b5397512afa183cc022822b9a1c5c10d753",
+    "background_registered_collision.glb": "f2eeb1fbf9894db191098b0ed6d7ff0a2a2c12cf1925dab489b44ef716b5ed7b"
+  }
+}

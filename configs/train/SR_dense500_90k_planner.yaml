@@ -1,0 +1,41 @@
+schema_version: 1
+experiment:
+  name: SR_dense500_90k_planner
+  domain: sim_to_real
+  initial_weights_role: S_dense500_90k
+  initial_weights_sha256: 5366bf2a30da8e49fadb1f5b0e9df6b7b631d1e862ccec916388f1250e35de54
+dataset:
+  root: data/planner/real
+  repo_id: local/day03_planner
+  video_backend: torchcodec
+  require_source_contract: true
+  kind: planner
+  profile: configs/day03/mplib90.json
+split_manifest: configs/train/planner_split.json
+contract: configs/train/contract.json
+parent_contract: models/S_dense500_90k/pretrained_model/so101_policy_contract.json
+normalization: checkpoint
+policy:
+  path: models/S_dense500_90k/pretrained_model
+  n_action_steps: 20
+  overrides:
+    optimizer_lr: 0.0003
+    scheduler_warmup_steps: 0
+    scheduler_decay_steps: 30000
+    scheduler_decay_lr: 0.0003
+training:
+  steps: 30000
+  batch_size: 16
+  num_workers: 8
+  prefetch_factor: 2
+  persistent_workers: true
+  seed: 20261220
+  save_freq: 1000
+  log_freq: 100
+replay_sampling:
+  manifest: configs/train/planner_pools.json
+  sha256: 6f90bf97700b6a699c8e135fcbed96e1060db00d511937184525fc1931c83147
+  old_per_batch: 0
+  new_per_batch: 16
+output_dir: outputs/training/SR_dense500_90k_planner
+mask_action_padding: true

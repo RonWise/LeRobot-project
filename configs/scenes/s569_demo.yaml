@@ -1,0 +1,112 @@
+# S569 demo: exact copy of episode_000148 from s569.yaml under the default inference key.
+keys: [lerobot_table_07dec26_image]
+simulation: &sim
+  scene_json_path: assets/scenes/lerobot_table_07dec26_image/simulation_metric_cube40/scene_base_link.json
+  robot_uids: so101_openr2s
+  robot_base_pose: [0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0]
+  robot_init_qpos: [0.035290173886478746, -1.69392834655098, 1.3625075830953535, 0.9896592242077737, 0.004603066159105929, -0.06904599238658886]
+  robot_init_qpos_noise: 0.0
+  robot_base_pose_z_auto: false
+  scene_z_offset: 0
+  sim_ground_offset: 0.8
+  control_mode: pd_joint_pos
+  sim_backend: gpu
+  render_backend: gpu
+  obs_mode: rgb
+  render_mode: rgb_array
+  render_camera_eye: [0.6466842949061028, -0.006231376175115516, 0.558360311757647]
+  render_camera_target: [0.16050659830234842, 0.0786814088780709, 0.05158193908991854]
+  reward_mode: none
+  auto_placement: false
+  placement_mode: fixed
+  settle_steps: 0
+  bg_collision_mode: nonconvex
+  bg_use_decimated_collision_mesh: true
+  bg_collision_mesh: background_registered_collision.glb
+  obj_collision_mode: convex
+  object_spawn_clearance: 0.002
+  manip_object_id: blue_cube
+  target_object_id: red_plate
+  task_description: Pick up the blue cube and place it on the red plate.
+  cameras_config:
+    base_camera: {use_scene_json: true, width: 1280, height: 720}
+  sensor_configs:
+    wrist_camera:
+      width: 640
+      height: 480
+      intrinsic:
+      - [538.7328357615178, 0.0, 330.99703722690947]
+      - [0.0, 540.1727274586513, 236.93954980224316]
+      - [0.0, 0.0, 1.0]
+      fov: null
+      pose: [0.00476460537535271, 0.0719899970826383, 0.005177268075175818, 0.37133625305603174, -0.5955602529158649, 0.6020266790373923, 0.38076403459400787]
+  sim_config:
+    sim_freq: 200
+    control_freq: 20
+    scene_config: {contact_offset: 0.002, rest_offset: 0}
+  lighting_config:
+    ambient_light: [0.5, 0.5, 0.5]
+    directional_lights:
+    - direction: [0, 0, -1]
+      color: [0.5, 0.5, 0.5]
+      shadow: true
+    point_lights: []
+  so101_wrist_profile: lelab
+expert: &expert
+  transport_yaw_candidates_deg: [0, -45, 45, -90, 90, -135, 135, 180]
+  grasp_search: true
+  grasp_tilt_candidates_deg: [0, 15, 30, 45, 60, 75, 90]
+  grasp_tilt_tolerance_deg: 7.5
+  carry_orientation_limit_deg: 10.0
+  approach_orientation_limit_deg: 10.0
+  initial_lift_m: 0.06
+  pregrasp_height_m: 0.06
+  lift_height_m: 0.06
+  retreat_lift_m: 0.06
+  motion_stage_timeout_s: 24.0
+  episode_timeout_s: 120
+  grasp_constraint: Face-aligned grasp search; strict descend/release axis; bounded position-first carry IK; upright attached
+    cube before placement; collision-checked paths
+  ik_seed_qpos: [0.7226813950276444, 0.4265507860700985, -0.18105393408249698, 1.1845223992483003, 0.1028018088746954, 0.378985787749431]
+  seed_source: cube_20261207_115634 frame 200, nominal degree-to-URDF conversion; optimization seed only, never executed directly
+  grasp_yaw_offset_rad: 1.5707963267948966
+  closing_axis_tolerance_deg: 2
+  joint_limits_rad:
+  - [-1.9198499917984009, 1.7873140573501587]
+  - [-1.7453199625015259, 1.7453199625015259]
+  - [-1.6899899244308472, 1.6283297538757324]
+  - [-1.6580499410629272, 1.6580499410629272]
+  - [-2.743839979171753, 2.352156639099121]
+  - [-0.10125745087862015, 1.0172675848007202]
+blue_cube: &blue_cube
+  mesh_path: assets/object_bank/blue_cube_library_current_metric40/visual.glb
+  collision_mesh_path: assets/scenes/so101_tabletop/simulation/cube.glb
+  name: blue_cube
+  scale: 1.3333333333333333
+  body_type: dynamic
+  collision_mode: convex
+  render_material:
+    base_color: [0.025, 0.18, 0.65, 1]
+    roughness: 0.8
+    metallic: 0
+    use_base_color_texture: false
+  task_semantic_name: blue cube
+  spawn_clearance: 0.002
+red_plate: &red_plate
+  mesh_path: assets/object_bank/red_plate_square155_color_corrected/visual.glb
+  collision_mesh_path: assets/object_bank/red_plate_square155/collision.glb
+  name: red_plate
+  body_type: kinematic
+  collision_mode: nonconvex
+  spawn_clearance: 0
+  render_material: {metallic: 0, use_base_color_texture: true}
+  task_semantic_name: red plate
+local:
+  lerobot_table_07dec26_image:
+    expert: *expert
+    release_offset_xy_m: [-0.0038301977265204545, -0.003213918150726727]
+    simulation:
+      <<: *sim
+      object_placements:
+        blue_cube: {<<: *blue_cube, position: [0.21000004130745287, -3.358576180616291e-08, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
+        red_plate: {<<: *red_plate, position: [0.18385062679174405, 0.15426902438409043, 0.0], orientation: [0.6719801730144896, 0.0, 0.0, 0.7405691372690443]}
